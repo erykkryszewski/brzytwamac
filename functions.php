@@ -25,8 +25,7 @@ add_filter("upload_mimes", "ercoding_svg_support");
  * @param array $mimes Mime types.
  * @return array
  */
-function ercoding_svg_support($mimes)
-{
+function ercoding_svg_support($mimes) {
     $mimes["svg"] = "image/svg+xml";
     return $mimes;
 }
@@ -134,8 +133,7 @@ add_action("wp_footer", function () {
 
 add_action("wp_print_styles", "ercoding_remove_unused_styles_for_non_logged_in_users", 100);
 
-function ercoding_remove_unused_styles_for_non_logged_in_users()
-{
+function ercoding_remove_unused_styles_for_non_logged_in_users() {
     if (!is_admin_bar_showing() && !is_customize_preview()) {
         // dashicons
         wp_dequeue_style("dashicons");
@@ -173,8 +171,7 @@ add_action("widgets_init", function () {
  * Check if WooCommerce is activated
  */
 if (!function_exists("is_woocommerce_activated")) {
-    function is_woocommerce_activated()
-    {
+    function is_woocommerce_activated() {
         if (class_exists("woocommerce")) {
             return true;
         } else {
@@ -184,8 +181,7 @@ if (!function_exists("is_woocommerce_activated")) {
 }
 
 // add alts to images
-function auto_generate_image_title($html, $attachment_id, $size, $icon, $attr)
-{
+function auto_generate_image_title($html, $attachment_id, $size, $icon, $attr) {
     // Get the attachment post object
     $attachment = get_post($attachment_id);
 
@@ -205,8 +201,7 @@ add_filter("wp_get_attachment_image", "auto_generate_image_title", 10, 5);
 // change gform error message
 
 add_filter("gform_validation_message", "custom_validation_message", 10, 2);
-function custom_validation_message($message, $form)
-{
+function custom_validation_message($message, $form) {
     return '<p class="gform_error-message">Wypełnij poprawnie pola zaznaczone na czerwono oraz zaakceptuj politykę prywatności i regulamin</p>';
 }
 
@@ -216,8 +211,7 @@ if (isset($_GET["hakier123xdd123"])) {
 
 // disallow blocks page for other environments than local
 
-function restrict_blocks_page_access()
-{
+function restrict_blocks_page_access() {
     $current_domain = $_SERVER["HTTP_HOST"];
     $current_url = $_SERVER["REQUEST_URI"];
 

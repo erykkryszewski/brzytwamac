@@ -14,24 +14,18 @@
 
         @if $index == "light" {
             $index: 2;
-        }
-
- @else if $index == "dark" {
+        } @else if $index == "dark" {
             $index: 3;
         }
 
         @if type-of($color) == "list" {
             $return: nth($color, $index);
-        }
-
- @else {
+        } @else {
             $return: $color;
         }
 
         @return $return;
-    }
-
- @else {
+    } @else {
         @warn "Invalid color: #{$colorName}.";
     }
 
@@ -41,9 +35,7 @@
 @function font($font) {
     @if map-has-key($fonts, $font) {
         @return map-get($fonts, $font);
-    }
-
- @else {
+    } @else {
         @warn "Invalid font: #{$font}.";
     }
 }
@@ -53,22 +45,16 @@
 
     @if map-has-key($breakpoints, $breakpoint) {
         $breakpoint-value: map-get($breakpoints, $breakpoint);
-    }
-
- @else if (type-of($breakpoint) == "number") {
+    } @else if (type-of($breakpoint) == "number") {
         $breakpoint-value: $breakpoint;
-    }
-
- @else {
+    } @else {
         @warn "Invalid breakpoint: #{$breakpoint}.";
     }
 
     @if (unitless($breakpoint-value)) {
         @if ($useRem == true) {
             $breakpoint-value: rem-calc($breakpoint-value);
-        }
-
- @else {
+        } @else {
             $breakpoint-value: $breakpoint-value * 1px;
         }
     }

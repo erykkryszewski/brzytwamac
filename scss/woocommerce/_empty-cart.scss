@@ -1,16 +1,16 @@
 .empty-cart {
-  width: 100%;
-  padding: 50px 0;
+    width: 100%;
+    padding: 50px 0;
 
-  @media(max-width: 767px) {
-    padding: 50px 0 20px;
-  }
+    @media (max-width: 767px) {
+        padding: 50px 0 20px;
+    }
 
-  &__content {
-    text-align: center;
-  }
+    &__content {
+        text-align: center;
+    }
 
-  &__button {
-    margin: 20px 0 0;
-  }
+    &__button {
+        margin: 20px 0 0;
+    }
 }

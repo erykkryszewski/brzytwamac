@@ -15,18 +15,18 @@ $footer_third_column_content = get_field("footer_third_column_content", "options
 
 ?>
 
-<?php if(!empty($popup == 'true')):?>
-            <div class="popup popup--promotion">
-                <div class="popup__wrapper popup__wrapper--promotion">
-                    <button class="popup__close popup__close--promotion" id="popup-close-promotion">×</button>
-                    <div class="popup__content popup__content--promotion">
-                        <h2 class="popup__title popup__title--promotion">Tylko teraz <span>zapoznaj się z naszą ofertą<span></h2>
+<?php if(!empty($popup == 'true')): ?>
+    <div class="popup popup--promotion">
+        <div class="popup__wrapper popup__wrapper--promotion">
+            <button class="popup__close popup__close--promotion" id="popup-close-promotion">×</button>
+            <div class="popup__content popup__content--promotion">
+                <h2 class="popup__title popup__title--promotion">Tylko teraz <span>zapoznaj się z naszą ofertą<span></h2>
                         <p>Największe promocje, które już niedługo się kończą!</p>
                         <a href="/oferta/" class="button popup__button">Zobacz ofertę</a>
                     </div>
                 </div>
             </div>
-        <?php endif;?>
+        <?php endif; ?>
 
         <footer class="footer <?php if(is_front_page()) { echo 'footer--homepage'; } ?>">
             <div class="container">
@@ -35,32 +35,36 @@ $footer_third_column_content = get_field("footer_third_column_content", "options
                         <div class="col-12 col-lg-4">
                             <div class="footer__column">
                                 <h3>Kontakt</h3>
-                                <?php if(!empty($global_phone_number)):?>
-                                <a href="tel:<?php echo esc_html($global_phone_number);?>" class="footer__phone ercodingtheme-phone-number">Tel: <?php echo esc_html($global_phone_number);?></a>
-                                <?php endif;?> <?php if(!empty($global_email)):?>
-                                <a href="mailto:<?php echo esc_html($global_email);?>" class="footer__email">Email: <?php echo esc_html($global_email);?></a>
-                                <?php endif;?> <?php if(!empty($global_address)):?>
-                                <div class="footer__address">
-                                    <?php echo apply_filters('acf_the_content', $global_address);?>
-                                </div>
-                                <?php endif;?> <?php if(!empty($global_social_media)):?>
-                                <div class="social-media footer__social-media">
-                                    <?php foreach($global_social_media as $key => $item):?>
-                                    <a href="<?php echo esc_url_raw($item['link']);?>" target="_blank"><?php echo wp_get_attachment_image($item['icon'], 'full', '', ['class' => 'object-fit-contain']);?></a>
-                                    <?php endforeach;?>
-                                </div>
-                                <?php endif;?>
+                                <?php if(!empty($global_phone_number)): ?>
+                                    <a href="tel:<?php echo esc_html($global_phone_number); ?>" class="footer__phone ercodingtheme-phone-number">Tel: <?php echo esc_html($global_phone_number); ?></a>
+                                <?php endif; ?>
+                                <?php if(!empty($global_email)): ?>
+                                    <a href="mailto:<?php echo esc_html($global_email); ?>" class="footer__email">Email: <?php echo esc_html($global_email); ?></a>
+                                <?php endif; ?>
+                                <?php if(!empty($global_address)): ?>
+                                    <div class="footer__address">
+                                        <?php echo apply_filters('acf_the_content', $global_address); ?>
+                                    </div>
+                                <?php endif; ?>
+                                <?php if(!empty($global_social_media)): ?>
+                                    <div class="social-media footer__social-media">
+                                        <?php foreach($global_social_media as $key => $item): ?>
+                                            <a href="<?php echo esc_url_raw($item['link']); ?>" target="_blank"><?php echo wp_get_attachment_image($item['icon'], 'full', '', ['class' => 'object-fit-contain']); ?></a>
+                                        <?php endforeach; ?>
+                                    </div>
+                                <?php endif; ?>
                             </div>
                         </div>
-                        <?php if(!empty($footer_second_column_content)):?>
-                        <div class="col-12 col-lg-4">
-                            <div class="footer__column"><?php echo apply_filters('the_title', $footer_second_column_content);?></div>
-                        </div>
-                        <?php endif;?> <?php if(!empty($footer_third_column_content)):?>
-                        <div class="col-12 col-lg-4">
-                            <div class="footer__column"><?php echo apply_filters('the_title', $footer_third_column_content);?></div>
-                        </div>
-                        <?php endif;?>
+                        <?php if(!empty($footer_second_column_content)): ?>
+                            <div class="col-12 col-lg-4">
+                                <div class="footer__column"><?php echo apply_filters('the_title', $footer_second_column_content); ?></div>
+                            </div>
+                        <?php endif; ?>
+                        <?php if(!empty($footer_third_column_content)): ?>
+                            <div class="col-12 col-lg-4">
+                                <div class="footer__column"><?php echo apply_filters('the_title', $footer_third_column_content); ?></div>
+                            </div>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>
@@ -68,8 +72,8 @@ $footer_third_column_content = get_field("footer_third_column_content", "options
                 <div class="container">
                     <div class="bottom-bar__wrapper">
                         <p>
-                            <?php _e('Copyright', 'ercodingtheme');?>
-                            © <?php echo date("Y"); ?>&nbsp;<?php _e('Brzytwa Mać', 'ercodingtheme');?>
+                            <?php _e('Copyright', 'ercodingtheme'); ?>
+                            © <?php echo date("Y"); ?>&nbsp;<?php _e('Brzytwa Mać', 'ercodingtheme'); ?>
                         </p>
                         <p>
                             Strona stworzona przez
@@ -80,7 +84,9 @@ $footer_third_column_content = get_field("footer_third_column_content", "options
             </div>
         </footer>
 
-        <?php if($google_analytics_code): ?> <?php echo wp_kses($google_analytics_code, ['script' => ['async' => [], 'src' => []]]);?> <?php endif; ?>
+        <?php if($google_analytics_code): ?>
+            <?php echo wp_kses($google_analytics_code, ['script' => ['async' => [], 'src' => []]]); ?>
+        <?php endif; ?>
     </body>
 </html>
 <?php wp_footer(); ?>
