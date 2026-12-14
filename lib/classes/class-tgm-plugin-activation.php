@@ -51,7 +51,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
      * @author  Thomas Griffin
      * @author  Gary Jones
      */
-    class TGM_Plugin_Activation {
+    class TGM_Plugin_Activation
+    {
         /**
          * TGMPA version number.
          *
@@ -256,7 +257,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @see TGM_Plugin_Activation::init()
          */
-        public function __construct() {
+        public function __construct()
+        {
             // Set the current WordPress version.
             $this->wp_version = $GLOBALS["wp_version"];
 
@@ -292,7 +294,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @return void  Silently fail to set the property when this is tried from outside of this class context.
          *               (Inside this class context, the __set() method if not used as there is direct access.)
          */
-        public function __set($name, $value) {
+        public function __set($name, $value)
+        {
             // phpcs:ignore Squiz.PHP.NonExecutableCode.ReturnNotRequired -- See explanation above.
             return;
         }
@@ -305,7 +308,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $name Name of an inaccessible property.
          * @return mixed The property value.
          */
-        public function __get($name) {
+        public function __get($name)
+        {
             return $this->{$name};
         }
 
@@ -320,7 +324,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @see TGM_Plugin_Activation::notices()
          * @see TGM_Plugin_Activation::styles()
          */
-        public function init() {
+        public function init()
+        {
             /**
              * By default TGMPA only loads on the WP back-end and not in an Ajax call. Using this filter
              * you can overrule that behaviour.
@@ -488,7 +493,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * {@internal IMPORTANT! If this function changes, review the regex in the custom TGMPA
          * generator on the website.}}
          */
-        public function load_textdomain() {
+        public function load_textdomain()
+        {
             if (is_textdomain_loaded("tgmpa")) {
                 return;
             }
@@ -520,7 +526,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $domain The domain for which a language file is being loaded.
          * @return string $mofile
          */
-        public function correct_plugin_mofile($mofile, $domain) {
+        public function correct_plugin_mofile($mofile, $domain)
+        {
             // Exit early if not our domain (just in case).
             if ("tgmpa" !== $domain) {
                 return $mofile;
@@ -547,7 +554,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $domain The domain for which a language file is being loaded.
          * @return string $mofile
          */
-        public function overload_textdomain_mofile($mofile, $domain) {
+        public function overload_textdomain_mofile($mofile, $domain)
+        {
             // Exit early if not our domain, not a WP_LANG_DIR load or if the file exists and is readable.
             if (
                 "tgmpa" !== $domain ||
@@ -576,7 +584,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @since 2.5.0
          */
-        public function add_plugin_action_link_filters() {
+        public function add_plugin_action_link_filters()
+        {
             foreach ($this->plugins as $slug => $plugin) {
                 if (false === $this->can_plugin_activate($slug)) {
                     add_filter(
@@ -613,7 +622,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param array $actions Action links.
          * @return array
          */
-        public function filter_plugin_action_links_activate($actions) {
+        public function filter_plugin_action_links_activate($actions)
+        {
             unset($actions["activate"]);
 
             return $actions;
@@ -627,7 +637,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param array $actions Action links.
          * @return array
          */
-        public function filter_plugin_action_links_deactivate($actions) {
+        public function filter_plugin_action_links_deactivate($actions)
+        {
             unset($actions["deactivate"]);
 
             return $actions;
@@ -642,7 +653,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param array $actions Action links.
          * @return array
          */
-        public function filter_plugin_action_links_update($actions) {
+        public function filter_plugin_action_links_update($actions)
+        {
             $actions["update"] = sprintf(
                 '<a href="%1$s" title="%2$s" class="edit">%3$s</a>',
                 esc_url($this->get_tgmpa_status_url("update")),
@@ -679,7 +691,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @return null Returns early if not the TGMPA page.
          */
-        public function admin_init() {
+        public function admin_init()
+        {
             if (!$this->is_tgmpa_page()) {
                 return;
             }
@@ -714,7 +727,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @since 2.1.0
          */
-        public function thickbox() {
+        public function thickbox()
+        {
             if (
                 !get_user_meta(get_current_user_id(), "tgmpa_dismissed_notice_" . $this->id, true)
             ) {
@@ -737,7 +751,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @return null Return early if user lacks capability to install a plugin.
          */
-        public function admin_menu() {
+        public function admin_menu()
+        {
             // Make sure privileges are correct to see the page.
             if (!current_user_can("install_plugins")) {
                 return;
@@ -765,7 +780,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @param array $args Menu item configuration.
          */
-        protected function add_admin_menu(array $args) {
+        protected function add_admin_menu(array $args)
+        {
             if (has_filter("tgmpa_admin_menu_use_add_theme_page")) {
                 _deprecated_function(
                     'The "tgmpa_admin_menu_use_add_theme_page" filter',
@@ -807,7 +823,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @return null Aborts early if we're processing a plugin installation action.
          */
-        public function install_plugins_page() {
+        public function install_plugins_page()
+        {
             // Store new instance of plugin table in object.
             $plugin_table = new TGMPA_List_Table();
 
@@ -864,7 +881,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @return boolean True on success, false on failure.
          */
-        protected function do_plugin_install() {
+        protected function do_plugin_install()
+        {
             if (empty($_GET["plugin"])) {
                 return false;
             }
@@ -1047,7 +1065,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @param array $plugins The plugin information for the plugins which are to be updated.
          */
-        public function inject_update_info($plugins) {
+        public function inject_update_info($plugins)
+        {
             $repo_updates = get_site_transient("update_plugins");
 
             if (!is_object($repo_updates)) {
@@ -1093,7 +1112,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param \WP_Upgrader $upgrader      Instance of the upgrader which installs the plugin.
          * @return string $source
          */
-        public function maybe_adjust_source_dir($source, $remote_source, $upgrader) {
+        public function maybe_adjust_source_dir($source, $remote_source, $upgrader)
+        {
             if (!$this->is_tgmpa_page() || !is_object($GLOBALS["wp_filesystem"])) {
                 return $source;
             }
@@ -1190,7 +1210,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *                          This determines the styling of the output messages.
          * @return bool False if an error was encountered, true otherwise.
          */
-        protected function activate_single_plugin($file_path, $slug, $automatic = false) {
+        protected function activate_single_plugin($file_path, $slug, $automatic = false)
+        {
             if ($this->can_plugin_activate($slug)) {
                 $activate = activate_plugin($file_path);
 
@@ -1273,7 +1294,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @return null Returns early if we're on the Install page.
          */
-        public function notices() {
+        public function notices()
+        {
             // Remove nag on the install page / Return early if the nag message has been dismissed or user < author.
             if (
                 $this->is_tgmpa_page() ||
@@ -1532,7 +1554,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @return string
          */
-        protected function get_admin_notice_class() {
+        protected function get_admin_notice_class()
+        {
             if (!empty($this->strings["nag_type"])) {
                 return sanitize_html_class(strtolower($this->strings["nag_type"]));
             } else {
@@ -1551,7 +1574,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @since 2.5.0
          */
-        protected function display_settings_errors() {
+        protected function display_settings_errors()
+        {
             global $wp_settings_errors;
 
             settings_errors("tgmpa");
@@ -1572,7 +1596,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @since 2.1.0
          */
-        public function dismiss() {
+        public function dismiss()
+        {
             if (
                 isset($_GET["tgmpa-dismiss"]) &&
                 check_admin_referer("tgmpa-dismiss-" . get_current_user_id())
@@ -1592,7 +1617,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param array|null $plugin Array of plugin arguments or null if invalid argument.
          * @return null Return early if incorrect argument.
          */
-        public function register($plugin) {
+        public function register($plugin)
+        {
             if (empty($plugin["slug"]) || empty($plugin["name"])) {
                 return;
             }
@@ -1660,7 +1686,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *                       (= bundled) or an external URL.
          * @return string 'repo', 'external', or 'bundled'
          */
-        protected function get_plugin_source_type($source) {
+        protected function get_plugin_source_type($source)
+        {
             if ("repo" === $source || preg_match(self::WP_REPO_REGEX, $source)) {
                 return "repo";
             } elseif (preg_match(self::IS_URL_REGEX, $source)) {
@@ -1684,7 +1711,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $key String key.
          * @return string Sanitized key
          */
-        public function sanitize_key($key) {
+        public function sanitize_key($key)
+        {
             $raw_key = $key;
             $key = preg_replace("`[^A-Za-z0-9_-]`", "", $key);
 
@@ -1706,7 +1734,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @param array $config Array of config options to pass as class properties.
          */
-        public function config($config) {
+        public function config($config)
+        {
             $keys = [
                 "id",
                 "default_path",
@@ -1740,7 +1769,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param array $install_actions Existing array of actions.
          * @return false|array Amended array of actions.
          */
-        public function actions($install_actions) {
+        public function actions($install_actions)
+        {
             // Remove action links on the TGMPA install page.
             if ($this->is_tgmpa_page()) {
                 return false;
@@ -1758,7 +1788,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param bool $clear_update_cache Optional. Whether to clear the Plugin updates cache.
          *                                 Parameter added in v2.5.0.
          */
-        public function flush_plugins_cache($clear_update_cache = true) {
+        public function flush_plugins_cache($clear_update_cache = true)
+        {
             wp_clean_plugins_cache($clear_update_cache);
         }
 
@@ -1770,7 +1801,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $plugin_slug Optional. If set, only (re-)populates the file path for that specific plugin.
          *                            Parameter added in v2.5.0.
          */
-        public function populate_file_path($plugin_slug = "") {
+        public function populate_file_path($plugin_slug = "")
+        {
             if (
                 !empty($plugin_slug) &&
                 is_string($plugin_slug) &&
@@ -1798,7 +1830,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $slug Plugin slug (typically folder name) as provided by the developer.
          * @return string Either file path for plugin if installed, or just the plugin slug.
          */
-        protected function _get_plugin_basename_from_slug($slug) {
+        protected function _get_plugin_basename_from_slug($slug)
+        {
             $keys = array_keys($this->get_plugins());
 
             foreach ($keys as $key) {
@@ -1822,7 +1855,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $data Optional. Array key of plugin data to return. Default is slug.
          * @return string|boolean Plugin slug if found, false otherwise.
          */
-        public function _get_plugin_data_from_name($name, $data = "slug") {
+        public function _get_plugin_data_from_name($name, $data = "slug")
+        {
             foreach ($this->plugins as $values) {
                 if ($name === $values["name"] && isset($values[$data])) {
                     return $values[$data];
@@ -1840,7 +1874,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $slug Plugin slug.
          * @return string Plugin download URL or path to local file or empty string if undetermined.
          */
-        public function get_download_url($slug) {
+        public function get_download_url($slug)
+        {
             $dl_source = "";
 
             switch ($this->plugins[$slug]["source_type"]) {
@@ -1863,7 +1898,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $slug Plugin slug.
          * @return string Plugin download URL.
          */
-        protected function get_wp_repo_download_url($slug) {
+        protected function get_wp_repo_download_url($slug)
+        {
             $source = "";
             $api = $this->get_plugins_api($slug);
 
@@ -1882,7 +1918,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $slug Plugin slug.
          * @return object Plugins_api response object on success, WP_Error on failure.
          */
-        protected function get_plugins_api($slug) {
+        protected function get_plugins_api($slug)
+        {
             static $api = []; // Cache received responses.
 
             if (!isset($api[$slug])) {
@@ -1918,7 +1955,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @return string Fully formed html link to a plugin information page if available
          *                or the plugin name if not.
          */
-        public function get_info_link($slug) {
+        public function get_info_link($slug)
+        {
             if (
                 !empty($this->plugins[$slug]["external_url"]) &&
                 preg_match(self::IS_URL_REGEX, $this->plugins[$slug]["external_url"])
@@ -1959,7 +1997,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @return boolean True when on the TGMPA page, false otherwise.
          */
-        protected function is_tgmpa_page() {
+        protected function is_tgmpa_page()
+        {
             return isset($_GET["page"]) && $this->menu === $_GET["page"];
         }
 
@@ -1970,7 +2009,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @return boolean True when on a WP Core installation/upgrade page, false otherwise.
          */
-        protected function is_core_update_page() {
+        protected function is_core_update_page()
+        {
             // Current screen is not always available, most notably on the customizer screen.
             if (!function_exists("get_current_screen")) {
                 return false;
@@ -2004,7 +2044,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @return string Properly encoded URL (not escaped).
          */
-        public function get_tgmpa_url() {
+        public function get_tgmpa_url()
+        {
             static $url;
 
             if (!isset($url)) {
@@ -2034,7 +2075,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $status Plugin status - either 'install', 'update' or 'activate'.
          * @return string Properly encoded URL (not escaped).
          */
-        public function get_tgmpa_status_url($status) {
+        public function get_tgmpa_status_url($status)
+        {
             return add_query_arg(
                 [
                     "plugin_status" => urlencode($status),
@@ -2050,7 +2092,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @return bool True if complete, i.e. no outstanding actions. False otherwise.
          */
-        public function is_tgmpa_complete() {
+        public function is_tgmpa_complete()
+        {
             $complete = true;
             foreach ($this->plugins as $slug => $plugin) {
                 if (
@@ -2073,7 +2116,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $slug Plugin slug.
          * @return bool True if installed, false otherwise.
          */
-        public function is_plugin_installed($slug) {
+        public function is_plugin_installed($slug)
+        {
             $installed_plugins = $this->get_plugins(); // Retrieve a list of all installed plugins (WP cached).
 
             return !empty($installed_plugins[$this->plugins[$slug]["file_path"]]);
@@ -2087,7 +2131,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $slug Plugin slug.
          * @return bool True if active, false otherwise.
          */
-        public function is_plugin_active($slug) {
+        public function is_plugin_active($slug)
+        {
             return (!empty($this->plugins[$slug]["is_callable"]) &&
                 is_callable($this->plugins[$slug]["is_callable"])) ||
                 is_plugin_active($this->plugins[$slug]["file_path"]);
@@ -2102,7 +2147,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $slug Plugin slug.
          * @return bool True if OK to update, false otherwise.
          */
-        public function can_plugin_update($slug) {
+        public function can_plugin_update($slug)
+        {
             // We currently can't get reliable info on non-WP-repo plugins - issue #380.
             if ("repo" !== $this->plugins[$slug]["source_type"]) {
                 return true;
@@ -2127,7 +2173,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $slug Plugin slug.
          * @return bool True if OK to proceed with update, false otherwise.
          */
-        public function is_plugin_updatetable($slug) {
+        public function is_plugin_updatetable($slug)
+        {
             if (!$this->is_plugin_installed($slug)) {
                 return false;
             } else {
@@ -2145,7 +2192,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $slug Plugin slug.
          * @return bool True if OK to activate, false otherwise.
          */
-        public function can_plugin_activate($slug) {
+        public function can_plugin_activate($slug)
+        {
             return !$this->is_plugin_active($slug) && !$this->does_plugin_require_update($slug);
         }
 
@@ -2158,7 +2206,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @return string Version number as string or an empty string if the plugin is not installed
          *                or version unknown (plugins which don't comply with the plugin header standard).
          */
-        public function get_installed_version($slug) {
+        public function get_installed_version($slug)
+        {
             $installed_plugins = $this->get_plugins(); // Retrieve a list of all installed plugins (WP cached).
 
             if (!empty($installed_plugins[$this->plugins[$slug]["file_path"]]["Version"])) {
@@ -2176,7 +2225,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $slug Plugin slug.
          * @return bool True when a plugin needs to be updated, otherwise false.
          */
-        public function does_plugin_require_update($slug) {
+        public function does_plugin_require_update($slug)
+        {
             $installed_version = $this->get_installed_version($slug);
             $minimum_version = $this->plugins[$slug]["version"];
 
@@ -2191,7 +2241,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $slug Plugin slug.
          * @return false|string Version number string of the available update or false if no update available.
          */
-        public function does_plugin_have_update($slug) {
+        public function does_plugin_have_update($slug)
+        {
             // Presume bundled and external plugins will point to a package which meets the minimum required version.
             if ("repo" !== $this->plugins[$slug]["source_type"]) {
                 if ($this->does_plugin_require_update($slug)) {
@@ -2218,7 +2269,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $slug Plugin slug.
          * @return string The upgrade notice or an empty string if no message was available or provided.
          */
-        public function get_upgrade_notice($slug) {
+        public function get_upgrade_notice($slug)
+        {
             // We currently can't get reliable info on non-WP-repo plugins - issue #380.
             if ("repo" !== $this->plugins[$slug]["source_type"]) {
                 return "";
@@ -2243,7 +2295,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          * @param string $plugin_folder Optional. Relative path to single plugin folder.
          * @return array Array of installed plugins with plugin information.
          */
-        public function get_plugins($plugin_folder = "") {
+        public function get_plugins($plugin_folder = "")
+        {
             if (!function_exists("get_plugins")) {
                 require_once ABSPATH . "wp-admin/includes/plugin.php";
             }
@@ -2259,7 +2312,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @since 2.1.1
          */
-        public function update_dismiss() {
+        public function update_dismiss()
+        {
             delete_metadata("user", null, "tgmpa_dismissed_notice_" . $this->id, null, true);
         }
 
@@ -2277,7 +2331,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @since 2.2.0
          */
-        public function force_activation() {
+        public function force_activation()
+        {
             foreach ($this->plugins as $slug => $plugin) {
                 if (true === $plugin["force_activation"]) {
                     if (!$this->is_plugin_installed($slug)) {
@@ -2303,7 +2358,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @since 2.2.0
          */
-        public function force_deactivation() {
+        public function force_deactivation()
+        {
             $deactivated = [];
 
             foreach ($this->plugins as $slug => $plugin) {
@@ -2333,7 +2389,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @since 2.5.0
          */
-        public function show_tgmpa_version() {
+        public function show_tgmpa_version()
+        {
             echo '<p style="float: right; padding: 0em 1.5em 0.5em 0;"><strong><small>',
                 esc_html(
                     sprintf(
@@ -2350,7 +2407,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @since 2.6.2
          */
-        public function admin_css() {
+        public function admin_css()
+        {
             if (!$this->is_tgmpa_page()) {
                 return;
             }
@@ -2370,7 +2428,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @return \TGM_Plugin_Activation The TGM_Plugin_Activation object.
          */
-        public static function get_instance() {
+        public static function get_instance()
+        {
             if (!isset(self::$instance) && !(self::$instance instanceof self)) {
                 self::$instance = new self();
             }
@@ -2385,7 +2444,8 @@ if (!class_exists("TGM_Plugin_Activation")) {
          *
          * @since 2.5.0
          */
-        function load_tgm_plugin_activation() {
+        function load_tgm_plugin_activation()
+        {
             $GLOBALS["tgmpa"] = TGM_Plugin_Activation::get_instance();
         }
     }
@@ -2407,7 +2467,8 @@ if (!function_exists("tgmpa")) {
      * @param array $plugins An array of plugin arrays.
      * @param array $config  Optional. An array of configuration values.
      */
-    function tgmpa($plugins, $config = []) {
+    function tgmpa($plugins, $config = [])
+    {
         $instance = call_user_func([get_class($GLOBALS["tgmpa"]), "get_instance"]);
 
         foreach ($plugins as $plugin) {
@@ -2475,7 +2536,8 @@ if (!class_exists("TGMPA_List_Table")) {
      * @author  Thomas Griffin
      * @author  Gary Jones
      */
-    class TGMPA_List_Table extends WP_List_Table {
+    class TGMPA_List_Table extends WP_List_Table
+    {
         /**
          * TGMPA instance.
          *
@@ -2513,7 +2575,8 @@ if (!class_exists("TGMPA_List_Table")) {
          *
          * @since 2.2.0
          */
-        public function __construct() {
+        public function __construct()
+        {
             $this->tgmpa = call_user_func([get_class($GLOBALS["tgmpa"]), "get_instance"]);
 
             parent::__construct([
@@ -2541,7 +2604,8 @@ if (!class_exists("TGMPA_List_Table")) {
          *
          * @return array CSS classnames.
          */
-        public function get_table_classes() {
+        public function get_table_classes()
+        {
             return ["widefat", "fixed"];
         }
 
@@ -2552,7 +2616,8 @@ if (!class_exists("TGMPA_List_Table")) {
          *
          * @return array $table_data Information for use in table.
          */
-        protected function _gather_plugin_data() {
+        protected function _gather_plugin_data()
+        {
             // Load thickbox for plugin links.
             $this->tgmpa->admin_init();
             $this->tgmpa->thickbox();
@@ -2612,7 +2677,8 @@ if (!class_exists("TGMPA_List_Table")) {
          *
          * @since 2.5.0
          */
-        protected function categorize_plugins_to_views() {
+        protected function categorize_plugins_to_views()
+        {
             $plugins = [
                 "all" => [], // Meaning: all plugins which still have open actions.
                 "install" => [],
@@ -2654,7 +2720,8 @@ if (!class_exists("TGMPA_List_Table")) {
          *
          * @param array $plugins Plugins order by view.
          */
-        protected function set_view_totals($plugins) {
+        protected function set_view_totals($plugins)
+        {
             foreach ($plugins as $type => $list) {
                 $this->view_totals[$type] = count($list);
             }
@@ -2668,7 +2735,8 @@ if (!class_exists("TGMPA_List_Table")) {
          * @param string $required Plugin required setting.
          * @return string
          */
-        protected function get_plugin_advise_type_text($required) {
+        protected function get_plugin_advise_type_text($required)
+        {
             if (true === $required) {
                 return __("Required", "tgmpa");
             }
@@ -2684,7 +2752,8 @@ if (!class_exists("TGMPA_List_Table")) {
          * @param string $type Plugin type.
          * @return string
          */
-        protected function get_plugin_source_type_text($type) {
+        protected function get_plugin_source_type_text($type)
+        {
             $string = "";
 
             switch ($type) {
@@ -2710,7 +2779,8 @@ if (!class_exists("TGMPA_List_Table")) {
          * @param string $slug Plugin slug.
          * @return string
          */
-        protected function get_plugin_status_text($slug) {
+        protected function get_plugin_status_text($slug)
+        {
             if (!$this->tgmpa->is_plugin_installed($slug)) {
                 return __("Not Installed", "tgmpa");
             }
@@ -2754,7 +2824,8 @@ if (!class_exists("TGMPA_List_Table")) {
          * @param array $items Prepared table items.
          * @return array Sorted table items.
          */
-        public function sort_table_items($items) {
+        public function sort_table_items($items)
+        {
             $type = [];
             $name = [];
 
@@ -2775,7 +2846,8 @@ if (!class_exists("TGMPA_List_Table")) {
          *
          * @return array
          */
-        public function get_views() {
+        public function get_views()
+        {
             $status_links = [];
 
             foreach ($this->view_totals as $type => $count) {
@@ -2849,7 +2921,8 @@ if (!class_exists("TGMPA_List_Table")) {
          * @param string $column_name The name of the column.
          * @return string
          */
-        public function column_default($item, $column_name) {
+        public function column_default($item, $column_name)
+        {
             return $item[$column_name];
         }
 
@@ -2863,7 +2936,8 @@ if (!class_exists("TGMPA_List_Table")) {
          * @param array $item Array of item data.
          * @return string The input checkbox with all necessary info.
          */
-        public function column_cb($item) {
+        public function column_cb($item)
+        {
             return sprintf(
                 '<input type="checkbox" name="%1$s[]" value="%2$s" id="%3$s" />',
                 esc_attr($this->_args["singular"]),
@@ -2880,7 +2954,8 @@ if (!class_exists("TGMPA_List_Table")) {
          * @param array $item Array of item data.
          * @return string The plugin name and action links.
          */
-        public function column_plugin($item) {
+        public function column_plugin($item)
+        {
             return sprintf(
                 '%1$s %2$s',
                 $item["plugin"],
@@ -2896,7 +2971,8 @@ if (!class_exists("TGMPA_List_Table")) {
          * @param array $item Array of item data.
          * @return string HTML-formatted version information.
          */
-        public function column_version($item) {
+        public function column_version($item)
+        {
             $output = [];
 
             if ($this->tgmpa->is_plugin_installed($item["slug"])) {
@@ -2964,7 +3040,8 @@ if (!class_exists("TGMPA_List_Table")) {
          *
          * @since 2.2.0
          */
-        public function no_items() {
+        public function no_items()
+        {
             echo esc_html__("No plugins to install, update or activate.", "tgmpa") .
                 ' <a href="' .
                 esc_url(self_admin_url()) .
@@ -2981,7 +3058,8 @@ if (!class_exists("TGMPA_List_Table")) {
          *
          * @return array $columns The column names.
          */
-        public function get_columns() {
+        public function get_columns()
+        {
             $columns = [
                 "cb" => '<input type="checkbox" />',
                 "plugin" => __("Plugin", "tgmpa"),
@@ -3005,7 +3083,8 @@ if (!class_exists("TGMPA_List_Table")) {
          *
          * @return string
          */
-        protected function get_default_primary_column_name() {
+        protected function get_default_primary_column_name()
+        {
             return "plugin";
         }
 
@@ -3017,7 +3096,8 @@ if (!class_exists("TGMPA_List_Table")) {
          *
          * @return string The name of the primary column.
          */
-        protected function get_primary_column_name() {
+        protected function get_primary_column_name()
+        {
             if (method_exists("WP_List_Table", "get_primary_column_name")) {
                 return parent::get_primary_column_name();
             } else {
@@ -3033,7 +3113,8 @@ if (!class_exists("TGMPA_List_Table")) {
          * @param array $item Array of item data.
          * @return array Array with relevant action links.
          */
-        protected function get_row_actions($item) {
+        protected function get_row_actions($item)
+        {
             $actions = [];
             $action_links = [];
 
@@ -3098,7 +3179,8 @@ if (!class_exists("TGMPA_List_Table")) {
          *
          * @param object $item The current item.
          */
-        public function single_row($item) {
+        public function single_row($item)
+        {
             echo '<tr class="' . esc_attr("tgmpa-type-" . strtolower($item["type"])) . '">';
             $this->single_row_columns($item);
             echo "</tr>";
@@ -3130,7 +3212,8 @@ if (!class_exists("TGMPA_List_Table")) {
          * @param array  $item The information available in this table row.
          * @return null Return early if upgrade notice is empty.
          */
-        public function wp_plugin_update_row($slug, $item) {
+        public function wp_plugin_update_row($slug, $item)
+        {
             if (empty($item["upgrade_notice"])) {
                 return;
             }
@@ -3157,7 +3240,8 @@ if (!class_exists("TGMPA_List_Table")) {
          *
          * @param string $which Either 'top' or 'bottom' table navigation.
          */
-        public function extra_tablenav($which) {
+        public function extra_tablenav($which)
+        {
             if ("bottom" === $which) {
                 $this->tgmpa->show_tgmpa_version();
             }
@@ -3170,7 +3254,8 @@ if (!class_exists("TGMPA_List_Table")) {
          *
          * @return array $actions The bulk actions for the plugin install table.
          */
-        public function get_bulk_actions() {
+        public function get_bulk_actions()
+        {
             $actions = [];
 
             if ("update" !== $this->view_context && "activate" !== $this->view_context) {
@@ -3199,7 +3284,8 @@ if (!class_exists("TGMPA_List_Table")) {
          *
          * @since 2.2.0
          */
-        public function process_bulk_actions() {
+        public function process_bulk_actions()
+        {
             // Bulk installation process.
             if (
                 "tgmpa-bulk-install" === $this->current_action() ||
@@ -3507,7 +3593,8 @@ if (!class_exists("TGMPA_List_Table")) {
          *
          * @since 2.2.0
          */
-        public function prepare_items() {
+        public function prepare_items()
+        {
             $columns = $this->get_columns(); // Get all necessary column information.
             $hidden = []; // No columns to hide, but we must set as an array.
             $sortable = []; // No reason to make sortable columns.
@@ -3536,7 +3623,8 @@ if (!class_exists("TGMPA_List_Table")) {
          * @param string $data Optional. Array key of plugin data to return. Default is slug.
          * @return string|boolean Plugin slug if found, false otherwise.
          */
-        protected function _get_plugin_data_from_name($name, $data = "slug") {
+        protected function _get_plugin_data_from_name($name, $data = "slug")
+        {
             _deprecated_function(
                 __FUNCTION__,
                 "TGMPA 2.5.0",
@@ -3586,7 +3674,8 @@ if (!function_exists("tgmpa_load_bulk_installer")) {
     /**
      * Load bulk installer
      */
-    function tgmpa_load_bulk_installer() {
+    function tgmpa_load_bulk_installer()
+    {
         // Silently fail if 2.5+ is loaded *after* an older version.
         if (!isset($GLOBALS["tgmpa"])) {
             return;
@@ -3617,7 +3706,8 @@ if (!function_exists("tgmpa_load_bulk_installer")) {
                  * @author  Thomas Griffin
                  * @author  Gary Jones
                  */
-                class TGMPA_Bulk_Installer extends Plugin_Upgrader {
+                class TGMPA_Bulk_Installer extends Plugin_Upgrader
+                {
                     /**
                      * Holds result of bulk plugin installation.
                      *
@@ -3661,7 +3751,8 @@ if (!function_exists("tgmpa_load_bulk_installer")) {
                      *
                      * @param \Bulk_Upgrader_Skin|null $skin Installer skin.
                      */
-                    public function __construct($skin = null) {
+                    public function __construct($skin = null)
+                    {
                         // Get TGMPA class instance.
                         $this->tgmpa = call_user_func([
                             get_class($GLOBALS["tgmpa"]),
@@ -3692,7 +3783,8 @@ if (!function_exists("tgmpa_load_bulk_installer")) {
                      *
                      * @since 2.2.0
                      */
-                    public function activate_strings() {
+                    public function activate_strings()
+                    {
                         $this->strings["activation_failed"] = __(
                             "Plugin activation failed.",
                             "tgmpa",
@@ -3713,7 +3805,8 @@ if (!function_exists("tgmpa_load_bulk_installer")) {
                      * @param array $options The installation config options.
                      * @return null|array Return early if error, array of installation data on success.
                      */
-                    public function run($options) {
+                    public function run($options)
+                    {
                         $result = parent::run($options);
 
                         // Reset the strings in case we changed one during automatic activation.
@@ -3747,7 +3840,8 @@ if (!function_exists("tgmpa_load_bulk_installer")) {
                      * @param array $args    Arbitrary passed extra arguments.
                      * @return array|false   Install confirmation messages on success, false on failure.
                      */
-                    public function bulk_install($plugins, $args = []) {
+                    public function bulk_install($plugins, $args = [])
+                    {
                         // [TGMPA + ] Hook auto-activation in.
                         add_filter("upgrader_post_install", [$this, "auto_activate"], 10);
 
@@ -3895,7 +3989,8 @@ if (!function_exists("tgmpa_load_bulk_installer")) {
                      * @param array $args    Arbitrary passed extra arguments.
                      * @return string|bool Install confirmation messages on success, false on failure.
                      */
-                    public function bulk_upgrade($plugins, $args = []) {
+                    public function bulk_upgrade($plugins, $args = [])
+                    {
                         add_filter("upgrader_post_install", [$this, "auto_activate"], 10);
 
                         $result = parent::bulk_upgrade($plugins, $args);
@@ -3915,7 +4010,8 @@ if (!function_exists("tgmpa_load_bulk_installer")) {
                      * @param bool $bool The value we need to give back (true).
                      * @return bool
                      */
-                    public function auto_activate($bool) {
+                    public function auto_activate($bool)
+                    {
                         // Only process the activation of installed plugins if the automatic flag is set to true.
                         if ($this->tgmpa->is_automatic) {
                             // Flush plugins cache so the headers of the newly installed plugins will be read correctly.
@@ -3967,7 +4063,8 @@ if (!function_exists("tgmpa_load_bulk_installer")) {
                  * @author  Thomas Griffin
                  * @author  Gary Jones
                  */
-                class TGMPA_Bulk_Installer_Skin extends Bulk_Upgrader_Skin {
+                class TGMPA_Bulk_Installer_Skin extends Bulk_Upgrader_Skin
+                {
                     /**
                      * Holds plugin info for each individual plugin installation.
                      *
@@ -4011,7 +4108,8 @@ if (!function_exists("tgmpa_load_bulk_installer")) {
                      *
                      * @param array $args Arguments to pass for use within the class.
                      */
-                    public function __construct($args = []) {
+                    public function __construct($args = [])
+                    {
                         // Get TGMPA class instance.
                         $this->tgmpa = call_user_func([
                             get_class($GLOBALS["tgmpa"]),
@@ -4042,7 +4140,8 @@ if (!function_exists("tgmpa_load_bulk_installer")) {
                      *
                      * @since 2.2.0
                      */
-                    public function add_strings() {
+                    public function add_strings()
+                    {
                         if ("update" === $this->options["install_type"]) {
                             parent::add_strings();
                             /* translators: 1: plugin name, 2: action number 3: total number of actions. */
@@ -4123,7 +4222,8 @@ if (!function_exists("tgmpa_load_bulk_installer")) {
                      *
                      * @param string $title Unused in this implementation.
                      */
-                    public function before($title = "") {
+                    public function before($title = "")
+                    {
                         if (empty($title)) {
                             $title = esc_html($this->plugin_names[$this->i]);
                         }
@@ -4140,7 +4240,8 @@ if (!function_exists("tgmpa_load_bulk_installer")) {
                      *
                      * @param string $title Unused in this implementation.
                      */
-                    public function after($title = "") {
+                    public function after($title = "")
+                    {
                         if (empty($title)) {
                             $title = esc_html($this->plugin_names[$this->i]);
                         }
@@ -4154,7 +4255,8 @@ if (!function_exists("tgmpa_load_bulk_installer")) {
                      *
                      * @since 2.2.0
                      */
-                    public function bulk_footer() {
+                    public function bulk_footer()
+                    {
                         // Serve up the string to say installations (and possibly activations) are complete.
                         parent::bulk_footer();
 
@@ -4214,7 +4316,8 @@ if (!function_exists("tgmpa_load_bulk_installer")) {
                      * @deprecated 2.5.0 use {@see Bulk_Upgrader_Skin::flush_output()} instead
                      * @see        Bulk_Upgrader_Skin::flush_output()
                      */
-                    public function before_flush_output() {
+                    public function before_flush_output()
+                    {
                         _deprecated_function(
                             __FUNCTION__,
                             "TGMPA 2.5.0",
@@ -4231,7 +4334,8 @@ if (!function_exists("tgmpa_load_bulk_installer")) {
                      * @deprecated 2.5.0 use {@see Bulk_Upgrader_Skin::flush_output()} instead
                      * @see        Bulk_Upgrader_Skin::flush_output()
                      */
-                    public function after_flush_output() {
+                    public function after_flush_output()
+                    {
                         _deprecated_function(
                             __FUNCTION__,
                             "TGMPA 2.5.0",
@@ -4259,7 +4363,8 @@ if (!class_exists("TGMPA_Utils")) {
      * @package TGM-Plugin-Activation
      * @author  Juliette Reinders Folmer
      */
-    class TGMPA_Utils {
+    class TGMPA_Utils
+    {
         /**
          * Whether the PHP filter extension is enabled.
          *
@@ -4283,7 +4388,8 @@ if (!class_exists("TGMPA_Utils")) {
          * @param string $string Text to be wrapped.
          * @return string
          */
-        public static function wrap_in_em($string) {
+        public static function wrap_in_em($string)
+        {
             return "<em>" . wp_kses_post($string) . "</em>";
         }
 
@@ -4297,7 +4403,8 @@ if (!class_exists("TGMPA_Utils")) {
          * @param string $string Text to be wrapped.
          * @return string
          */
-        public static function wrap_in_strong($string) {
+        public static function wrap_in_strong($string)
+        {
             return "<strong>" . wp_kses_post($string) . "</strong>";
         }
 
@@ -4311,7 +4418,8 @@ if (!class_exists("TGMPA_Utils")) {
          * @param mixed $value Arbitrary value.
          * @return bool
          */
-        public static function validate_bool($value) {
+        public static function validate_bool($value)
+        {
             if (!isset(self::$has_filters)) {
                 self::$has_filters = extension_loaded("filter");
             }
@@ -4333,7 +4441,8 @@ if (!class_exists("TGMPA_Utils")) {
          * @param mixed $value Value to cast.
          * @return bool
          */
-        protected static function emulate_filter_bool($value) {
+        protected static function emulate_filter_bool($value)
+        {
             // phpcs:disable WordPress.Arrays.ArrayDeclarationSpacing.ArrayItemNoNewLine
             static $true = [
                 "1",

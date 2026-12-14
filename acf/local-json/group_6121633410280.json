@@ -16,11 +16,13 @@
                 "class": "",
                 "id": ""
             },
-            "collapsed": "",
-            "min": 3,
-            "max": 5,
             "layout": "table",
+            "pagination": 0,
+            "min": 3,
+            "max": 6,
+            "collapsed": "",
             "button_label": "Add Row",
+            "rows_per_page": 20,
             "sub_fields": [
                 {
                     "key": "field_612163fec6ed5",
@@ -69,8 +71,7 @@
                     "new_lines": "br",
                     "parent_repeater": "field_6121639dc6ed4"
                 }
-            ],
-            "rows_per_page": 20
+            ]
         }
     ],
     "location": [
@@ -91,5 +92,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1679843016
+    "modified": 1767369202
 }

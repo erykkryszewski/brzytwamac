@@ -13,7 +13,6 @@ $background = get_field("background");
 $section_id = get_field("section_id");
 
 $direction = get_field("direction");
-
 ?>
 
 <div class="container">

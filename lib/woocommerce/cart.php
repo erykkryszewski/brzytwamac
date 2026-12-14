@@ -4,7 +4,8 @@
 
 add_filter("woocommerce_add_to_cart_fragments", "wc_refresh_mini_cart_count");
 
-function wc_refresh_mini_cart_count($fragments) {
+function wc_refresh_mini_cart_count($fragments)
+{
     ob_start();
     $cart_items_number = WC()->cart->get_cart_contents_count();
     ?>
@@ -20,7 +21,8 @@ return $fragments;
 // Add category class to cart items based on product category
 
 add_filter("woocommerce_cart_item_class", "add_category_class_to_cart_item", 10, 3);
-function add_category_class_to_cart_item($class, $cart_item, $cart_item_key) {
+function add_category_class_to_cart_item($class, $cart_item, $cart_item_key)
+{
     // Get the product ID from the cart item
     $product_id = $cart_item["product_id"];
     // Get the product categories

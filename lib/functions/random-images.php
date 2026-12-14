@@ -1,6 +1,7 @@
 <?php
 
-function ercoding_random_images_config() {
+function ercoding_random_images_config()
+{
     $config = [
         "default_category" => "nature",
         "keywords" => [
@@ -33,7 +34,8 @@ function ercoding_random_images_config() {
     return apply_filters("ercoding_random_images_config", $config);
 }
 
-function ercoding_query_from_category($cat) {
+function ercoding_query_from_category($cat)
+{
     $cfg = ercoding_random_images_config();
     $key = sanitize_title((string) $cat);
     if (isset($cfg["keywords"][$key])) {
@@ -55,7 +57,8 @@ function ercoding_query_from_category($cat) {
     return $key;
 }
 
-function ercoding_resolve_size_dims($size) {
+function ercoding_resolve_size_dims($size)
+{
     if (is_array($size)) {
         if (isset($size[0]) && isset($size[1])) {
             return [absint($size[0]), absint($size[1])];
@@ -82,7 +85,8 @@ function ercoding_resolve_size_dims($size) {
     return $cfg["default_size"];
 }
 
-function ercoding_is_attachment_like($v) {
+function ercoding_is_attachment_like($v)
+{
     if (is_numeric($v)) {
         return true;
     }
@@ -95,7 +99,8 @@ function ercoding_is_attachment_like($v) {
     return false;
 }
 
-function ercoding_build_img_attrs($attrs) {
+function ercoding_build_img_attrs($attrs)
+{
     $out = "";
     foreach ($attrs as $k => $v) {
         if ($v === null || $v === false) {
@@ -106,11 +111,13 @@ function ercoding_build_img_attrs($attrs) {
     return $out;
 }
 
-function ercoding_cache_key($cat, $w, $h, $seed) {
+function ercoding_cache_key($cat, $w, $h, $seed)
+{
     return "erc_img_" . md5(strtolower((string) $cat) . "|" . $w . "|" . $h . "|" . (string) $seed);
 }
 
-function ercoding_cache_dir() {
+function ercoding_cache_dir()
+{
     $up = wp_get_upload_dir();
     $dir = trailingslashit($up["basedir"]) . "ercoding-random";
     if (!is_dir($dir)) {
@@ -119,7 +126,8 @@ function ercoding_cache_dir() {
     return $dir;
 }
 
-function ercoding_ext_from_ctype($ctype) {
+function ercoding_ext_from_ctype($ctype)
+{
     $ctype = strtolower((string) $ctype);
     if (strpos($ctype, "image/png") === 0) {
         return "png";
@@ -130,7 +138,8 @@ function ercoding_ext_from_ctype($ctype) {
     return "jpg";
 }
 
-function ercoding_cache_get($key) {
+function ercoding_cache_get($key)
+{
     $meta = get_transient($key);
     if (!$meta || empty($meta["path"]) || empty($meta["ctype"])) {
         return false;
@@ -141,7 +150,8 @@ function ercoding_cache_get($key) {
     return $meta;
 }
 
-function ercoding_cache_set($key, $ctype, $body, $ttl = 86400) {
+function ercoding_cache_set($key, $ctype, $body, $ttl = 86400)
+{
     $ext = ercoding_ext_from_ctype($ctype);
     $path = trailingslashit(ercoding_cache_dir()) . $key . "." . $ext;
     if (!file_exists($path)) {
@@ -151,7 +161,8 @@ function ercoding_cache_set($key, $ctype, $body, $ttl = 86400) {
     return ["path" => $path, "ctype" => $ctype];
 }
 
-function ercoding_fetch($url, $headers = []) {
+function ercoding_fetch($url, $headers = [])
+{
     $res = wp_remote_get($url, [
         "timeout" => 15,
         "redirection" => 5,
@@ -170,7 +181,8 @@ function ercoding_fetch($url, $headers = []) {
     return ["body" => $body, "ctype" => $ctype ?: "image/jpeg"];
 }
 
-function ercoding_fetch_from_pexels($query, $w, $h, $seed) {
+function ercoding_fetch_from_pexels($query, $w, $h, $seed)
+{
     $cfg = ercoding_random_images_config();
     if (empty($cfg["pexels_api_key"])) {
         return false;
@@ -224,7 +236,8 @@ function ercoding_fetch_from_pexels($query, $w, $h, $seed) {
     return $res;
 }
 
-function ercoding_build_fallback_urls($query, $w, $h, $seed) {
+function ercoding_build_fallback_urls($query, $w, $h, $seed)
+{
     $tags = preg_replace("/\s+/", ",", trim($query));
     $s = $seed ? $seed : wp_generate_password(8, false, false);
     $urls = [];
@@ -245,7 +258,8 @@ function ercoding_build_fallback_urls($query, $w, $h, $seed) {
     return $urls;
 }
 
-function ercoding_random_image_proxy() {
+function ercoding_random_image_proxy()
+{
     $cfg = ercoding_random_images_config();
     $cat = isset($_GET["cat"]) ? sanitize_text_field(wp_unslash($_GET["cat"])) : "";
     $w = isset($_GET["w"]) ? absint($_GET["w"]) : 1200;
@@ -305,7 +319,8 @@ function ercoding_random_image_proxy() {
 add_action("wp_ajax_ercoding_random_image", "ercoding_random_image_proxy");
 add_action("wp_ajax_nopriv_ercoding_random_image", "ercoding_random_image_proxy");
 
-function ercoding_get_image($source = null, $size = "full", $attr = []) {
+function ercoding_get_image($source = null, $size = "full", $attr = [])
+{
     if (is_array($size) && !isset($size[0]) && !isset($size[1])) {
         $attr = $size;
         $size = "full";
@@ -364,7 +379,8 @@ function ercoding_get_image($source = null, $size = "full", $attr = []) {
     return '<img src="' . esc_url($src) . '"' . ercoding_build_img_attrs($attr) . " />";
 }
 
-function ercoding_fetch_from_commons($query, $w, $h, $seed) {
+function ercoding_fetch_from_commons($query, $w, $h, $seed)
+{
     $q = trim($query);
     if ($q === "") {
         $q = ercoding_random_images_config()["default_category"];
